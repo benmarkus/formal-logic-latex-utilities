@@ -1,0 +1,47 @@
+% Example: First-Order Sequent Calculus
+% Based on logika8.tex — same proof, rule labels replaced with macros.
+% Demonstrates: \ExistsR, \AndSeqL, \ForallL, \AndSeqR
+%
+% Compile from the examples/ directory:
+%   pdflatex example-sequent-fol.tex
+
+\documentclass[a3paper, landscape]{article}
+\usepackage[a3paper, margin=1in, landscape]{geometry}
+\input{../utils/sequent-fol}
+
+\begin{document}
+\title{First-Order Sequent Calculus --- Example}
+\maketitle
+
+Prove the following sequent:
+\[
+  \exists x R(x) \land \neg P(y),\;
+  \forall x(P(x) \land Q(x,y))
+  \;\rightarrow\;
+  \exists x R(x) \land \exists x Q(x,y)
+\]
+
+\begin{prooftree}
+\AxiomC{$\exists xR(x), \neg P(y), \forall x(P(x) \land Q(x,y)),
+         P(\bar{a}), \boxed{Q(\bar{a}, y)}
+         \rightarrow \exists xQ(x,y), \boxed{Q(\bar{a}, y)}$}
+\ExistsR{x}{\bar{a}}
+\UnaryInfC{$\exists xR(x), \neg P(y), \forall x(P(x) \land Q(x,y)),
+            P(\bar{a}), Q(\bar{a}, y) \rightarrow \exists xQ(x,y)$}
+\AndSeqL
+\UnaryInfC{$\exists xR(x), \neg P(y), \forall x(P(x) \land Q(x,y)),
+            P(\bar{a}) \land Q(\bar{a}, y) \rightarrow \exists xQ(x,y)$}
+\ForallL{x}{\bar{a}}
+\UnaryInfC{$\exists xR(x), \neg P(y), \forall x(P(x) \land Q(x,y))
+            \rightarrow \exists xQ(x,y)$}
+\AxiomC{$\boxed{\exists xR(x)}, \neg P(y), \forall x(P(x) \land Q(x,y))
+         \rightarrow \boxed{\exists xR(x)}$}
+\AndSeqR
+\BinaryInfC{$\exists xR(x), \neg P(y), \forall x(P(x) \land Q(x,y))
+             \rightarrow \exists xR(x) \land \exists xQ(x,y)$}
+\AndSeqL
+\UnaryInfC{$\exists xR(x) \land \neg P(y), \forall x(P(x) \land Q(x,y))
+            \rightarrow \exists xR(x) \land \exists xQ(x,y)$}
+\end{prooftree}
+
+\end{document}

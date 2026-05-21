@@ -1,0 +1,34 @@
+% Resolution calculus utilities — propositional and first-order
+% Usage: \input{utils/resolution} in the document preamble
+%
+% Covers:
+%   - Clause membership:     \inS           ->  [\in S]
+%   - Resolution step:       \res{i}{j}     ->  [res(i,j)]
+%   - Resolution + unifier:  \reswith{i}{j}{x}{t}  ->  [res(i,j), x||t]
+%   - Substitution/unifier:  \unif{x}{t}    ->  x||t
+%   - Variable renaming:     \rename{x}{y}  ->  [x||y]
+%   - Empty clause:          \emptyclause   ->  \square (□)
+%
+% All justification macros are meant for use inside \text{} in math mode,
+% or directly in aligned / array environments.
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+
+% --- Clause membership ---
+\newcommand{\inS}{[\in S]}
+
+% --- Propositional resolution step ---
+\newcommand{\res}[2]{[res(#1,#2)]}
+
+% --- FOL resolution step with unifier: \reswith{i}{j}{x}{t} ---
+\newcommand{\reswith}[4]{[res(#1,#2),\; #3 \| #4]}
+
+% --- Substitution / unifier notation  x || t ---
+\newcommand{\unif}[2]{#1 \| #2}
+
+% --- Variable renaming step  [x || y] ---
+\newcommand{\rename}[2]{[#1 \| #2]}
+
+% --- Empty clause ---
+\newcommand{\emptyclause}{\square}

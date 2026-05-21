@@ -1,0 +1,51 @@
+% Example: Propositional Sequent Calculus
+% Based on logika7.tex — same proof, rule labels replaced with macros.
+% Demonstrates: \ImpR, \ImpL, \NegR, \NegL, \AndR, \OrR
+%
+% Compile from the examples/ directory:
+%   pdflatex example-sequent-prop.tex
+
+\documentclass[a3paper, landscape]{article}
+\usepackage[a3paper, margin=1in, landscape]{geometry}
+\input{../utils/sequent-prop}
+
+\begin{document}
+\title{Propositional Sequent Calculus --- Example}
+\maketitle
+
+Prove the following sequent:
+\[
+  \{ C \land \neg A \supset \neg B,\; \neg A,\; \neg(\neg A \supset \neg C) \} \vdash A \lor \neg B
+\]
+
+\begin{prooftree}
+\AxiomC{$C \land \neg A \supset \neg B, \neg A, \neg(\neg A \supset \neg C), B,
+         \boxed{\neg C}, \neg A \vdash \boxed{\neg C}$}
+\ImpR
+\UnaryInfC{$C \land \neg A \supset \neg B, \neg A, \neg(\neg A \supset \neg C), B,
+            \neg C \vdash \neg A \supset \neg C$}
+\AxiomC{$C \land \neg A \supset \neg B, \neg A,
+         \boxed{\neg(\neg A \supset \neg C)}, B, \neg C \vdash
+         \boxed{\neg(\neg A \supset \neg C)}$}
+\NegR
+\BinaryInfC{$C \land \neg A \supset \neg B, \neg A, \neg(\neg A \supset \neg C), B
+             \vdash \neg\neg C$}
+\NegL
+\UnaryInfC{$C \land \neg A \supset \neg B, \neg A, \neg(\neg A \supset \neg C), B
+            \vdash C$}
+\AxiomC{$C \land \neg A \supset \neg B, \boxed{\neg A}, \neg(\neg A \supset \neg C), B
+         \vdash \boxed{\neg A}$}
+\AndR
+\BinaryInfC{$C \land \neg A \supset \neg B, \neg A, \neg(\neg A \supset \neg C), B
+             \vdash C \land \neg A$}
+\AxiomC{$\boxed{C \land \neg A \supset \neg B}, \neg A, \neg(\neg A \supset \neg C), B
+         \vdash \boxed{C \land \neg A \supset \neg B}$}
+\ImpL
+\BinaryInfC{$C \land \neg A \supset \neg B, \neg A, \neg(\neg A \supset \neg C)
+             \vdash \neg B$}
+\OrR
+\UnaryInfC{$C \land \neg A \supset \neg B, \neg A, \neg(\neg A \supset \neg C)
+            \vdash A \lor \neg B$}
+\end{prooftree}
+
+\end{document}

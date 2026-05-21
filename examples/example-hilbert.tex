@@ -1,0 +1,40 @@
+% Example: Hilbert-style (axiomatic) proof
+% Based on logika6.tex — same proof, macros applied.
+% Demonstrates: \hip, \mpref, \axref, \sub, \step
+%
+% Compile from the examples/ directory:
+%   pdflatex example-hilbert.tex
+
+\documentclass{article}
+\usepackage[a4paper, margin=1in]{geometry}
+\input{../utils/hilbert}
+
+\begin{document}
+\title{Hilbert-Style Proof --- Example}
+\maketitle
+
+Show that $\{\neg\neg X \land \neg\neg Y,\; \neg Y \land X\} \vdash Z$.
+
+\medskip
+\textit{Remark:} steps 7--8 both hold ($Y$ and $\neg Y$), so from the
+contradiction anything follows --- specifically $Z$ via the ex falso schema.
+
+\begin{align*}
+\step{1}{\neg\neg X \land \neg\neg Y}{\hip}
+\step{2}{\neg Y \land X}{\hip}
+\step{3}{\neg Y \land X \supset \neg Y}{\axref{C2}{\sub{A}{\neg Y},\, \sub{B}{X}}}
+\step{4}{\neg\neg Y \land \neg\neg X \supset \neg\neg Y}{\axref{C2}{\sub{A}{\neg\neg Y},\, \sub{B}{\neg\neg X}}}
+\step{5}{\neg\neg Y}{\mpref{1}{4}}
+\step{6}{\neg\neg Y \supset Y}{\axref{B4}{\sub{A}{Y}}}
+\step{7}{Y}{\mpref{5}{6}}
+\step{8}{\neg Y}{\mpref{2}{3}}
+\step{9}{(\neg Z \supset Y) \supset ((\neg Z \supset \neg Y) \supset Z)}{\axref{A3}{\sub{A}{Z},\, \sub{B}{Y}}}
+\step{10}{Y \supset (\neg Z \supset Y)}{\axref{A1}{\sub{A}{Y},\, \sub{B}{\neg Z}}}
+\step{11}{\neg Z \supset Y}{\mpref{7}{10}}
+\step{12}{(\neg Z \supset \neg Y) \supset Z}{\mpref{11}{9}}
+\step{13}{\neg Y \supset (\neg Z \supset \neg Y)}{\axref{A1}{\sub{A}{\neg Y},\, \sub{B}{\neg Z}}}
+\step{14}{\neg Z \supset \neg Y}{\mpref{8}{13}}
+\step{15}{Z}{\mpref{14}{12}}
+\end{align*}
+
+\end{document}

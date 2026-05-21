@@ -1,0 +1,36 @@
+% Hilbert-style (axiomatic) proof calculus utilities
+% Usage: \input{utils/hilbert} in the document preamble
+%
+% Justification macros (produce text-mode output, usable in aligned/array):
+%
+%   \hip                        ->  [hip]
+%   \mpref{i}{j}                ->  [mp (i, j)]
+%   \axref{A1}{\sub{A}{Y}, \sub{B}{\neg Z}}
+%                               ->  [A1 A||Y, B||\neg Z]
+%   \sub{A}{\neg Y}             ->  A || \neg Y
+%
+% Proof-step row (use inside aligned with two alignment points):
+%   \step{n}{formula}{\hip}
+%   \step{5}{\neg\neg Y}{\mpref{1}{3}}
+%   \step{6}{\neg\neg Y \supset Y}{\axref{B4}{\sub{A}{Y}}}
+
+\usepackage{amsmath}
+\usepackage{stmaryrd}
+
+% --- Hypothesis justification ---
+\newcommand{\hip}{\text{[hip]}}
+
+% --- Modus ponens justification: \mpref{line-of-minor}{line-of-major} ---
+\newcommand{\mpref}[2]{\text{[mp }(#1, #2)\text{]}}
+
+% --- Axiom instance: \axref{schema-name}{substitution-list} ---
+% The substitution list is math, e.g. \sub{A}{Y}, \sub{B}{\neg Z}
+\newcommand{\axref}[2]{\text{[}#1\text{ }#2\text{]}}
+
+% --- Single substitution entry  A || term ---
+\newcommand{\sub}[2]{#1 \mid\mid #2}
+
+% --- Proof step row inside an align* environment (one & per row) ---
+% \step{n}{formula}{justification}
+% Aligns on &: step number right-aligned, formula + justification left-aligned.
+\newcommand{\step}[3]{#1. & \quad #2 \qquad #3 \\}

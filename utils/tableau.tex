@@ -1,0 +1,32 @@
+% Tableau calculus utilities — propositional and first-order
+% Usage: \input{utils/tableau} in the document preamble
+%
+% Covers:
+%   - Truth/falsity label wrappers: \Tlab, \Flab
+%   - Rule-type annotations: \alpharule, \betarule, \deltarule, \gammarule
+%   - Substitution notation: \subst{x}{t}  ->  x || t
+%   - Closed-branch node: \closednode{formula}  ->  \boxed{formula}\lightning
+
+\usepackage{qtree}
+\usepackage{amsmath}
+\usepackage{stmaryrd}
+
+% --- Truth/falsity label wrappers ---
+% \Tlab{P \supset Q}  ->  T(P \supset Q)
+\newcommand{\Tlab}[1]{T(#1)}
+\newcommand{\Flab}[1]{F(#1)}
+
+% --- Rule-type annotations ---
+\newcommand{\alpharule}{(\alpha)}
+\newcommand{\betarule}{(\beta)}
+% FOL rules: \deltarule{old-var}{new-var}  /  \gammarule{old-var}{new-var}
+\newcommand{\deltarule}[2]{(\delta)(#1 \mid\mid #2)}
+\newcommand{\gammarule}[2]{(\gamma)(#1 \mid\mid #2)}
+
+% --- Substitution notation  x || t ---
+\newcommand{\subst}[2]{#1 \mid\mid #2}
+
+% --- Closed-branch node marker ---
+% Use inside \Tree nodes: [.\closednode{T(P)}  or  [.{\closednode{FP}$\lightning$}
+% The \lightning symbol comes from stmaryrd.
+\newcommand{\closednode}[1]{\boxed{#1}\lightning}

@@ -1,0 +1,71 @@
+% Example: Resolution Calculus (propositional + first-order)
+% Based on logika9.tex and logika10.tex — same proofs, macros applied.
+% Demonstrates: \inS, \res, \reswith, \unif, \rename, \emptyclause
+%
+% Compile from the examples/ directory:
+%   pdflatex example-resolution.tex
+
+\documentclass{article}
+\usepackage[a4paper, margin=1in]{geometry}
+\input{../utils/resolution}
+
+\begin{document}
+\title{Resolution Calculus --- Example}
+\maketitle
+
+% ---------------------------------------------------------------
+\section{Propositional Resolution}
+
+Show that $\{G,\; J \lor \neg G,\; \neg J \lor \neg R,\; R \lor \neg D,\; D\} \models$.
+
+\medskip
+By the unsatisfiability theorem, derive $\emptyclause$ from the clause set
+$S = \{G,\; J \lor \neg G,\; \neg J \lor \neg R,\; R \lor \neg D,\; D\}$.
+
+\begin{align*}
+\textbf{1.} \quad & G               & \inS             \\
+\textbf{2.} \quad & J \lor \neg G   & \inS             \\
+\textbf{3.} \quad & J               & \res{1}{2}       \\
+\textbf{4.} \quad & \neg J \lor \neg R & \inS          \\
+\textbf{5.} \quad & \neg R          & \res{3}{4}       \\
+\textbf{6.} \quad & R \lor \neg D   & \inS             \\
+\textbf{7.} \quad & \neg D          & \res{5}{6}       \\
+\textbf{8.} \quad & D               & \inS             \\
+\textbf{9.} \quad & \emptyclause    & \res{7}{8}
+\end{align*}
+
+% ---------------------------------------------------------------
+\section{First-Order Resolution (with unification)}
+
+Show that the following set is unsatisfiable:
+\[
+S = \left\{
+  Q(f(z, f(z, z))) \lor R(f(z, v)),\;
+  \neg R(f(\bar{a}, \bar{a})),\;
+  P(x),\;
+  \neg P(t) \lor \neg Q(f(y, f(\bar{a}, \bar{a})))
+\right\}
+\]
+
+\begin{align*}
+\textbf{1.} \quad & P(x)
+  & \inS \\
+\textbf{2.} \quad & \neg P(t) \lor \neg Q(f(y, f(\bar{a}, \bar{a})))
+  & \inS \\
+\textbf{3.} \quad & \neg Q(f(y, f(\bar{a}, \bar{a})))
+  & \reswith{1}{2}{t}{x} \\
+\textbf{4.} \quad & Q(f(z, f(z, z))) \lor R(f(z, v))
+  & \inS \\
+\textbf{5.} \quad & Q(f(y, f(y, y))) \lor R(f(y, v))
+  & \rename{z}{y} \\
+\textbf{6.} \quad & R(f(\bar{a}, v))
+  & \reswith{3}{5}{y}{\bar{a}} \\
+\textbf{7.} \quad & \neg R(f(\bar{a}, \bar{a}))
+  & \inS \\
+\textbf{8.} \quad & \emptyclause
+  & \reswith{6}{7}{v}{\bar{a}}
+\end{align*}
+
+The empty clause is derived, so $S$ is unsatisfiable.
+
+\end{document}

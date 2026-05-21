@@ -1,0 +1,49 @@
+% First-order sequent calculus utilities (bussproofs)
+% Usage: \input{utils/sequent-fol} in the document preamble
+%
+% Sequent arrow: \rightarrow
+% Convention: connective before \rightarrow = left rule, after = right rule
+%
+% Quantifier rules take the substituted variable and its witness:
+%   \ForallL{x}{\bar{a}}  ->  (\forall \rightarrow)(x || \bar{a})
+%
+% Example usage:
+%   \ForallL{x}{\bar{a}}
+%   \UnaryInfC{$\Gamma, \forall x\,P(x) \rightarrow \Delta$}
+
+\usepackage{amsmath}
+\usepackage{stmaryrd}
+\usepackage{bussproofs}
+
+% --- Substitution notation  x || t ---
+\newcommand{\substfol}[2]{#1 \mid\mid #2}
+
+% --- Conjunction ---
+\newcommand{\AndSeqL}{\RightLabel{$(\land \rightarrow)$}}
+\newcommand{\AndSeqR}{\RightLabel{$(\rightarrow \land)$}}
+
+% --- Disjunction ---
+\newcommand{\OrSeqL}{\RightLabel{$(\lor \rightarrow)$}}
+\newcommand{\OrSeqR}{\RightLabel{$(\rightarrow \lor)$}}
+
+% --- Implication ---
+\newcommand{\ImpSeqL}{\RightLabel{$(\supset \rightarrow)$}}
+\newcommand{\ImpSeqR}{\RightLabel{$(\rightarrow \supset)$}}
+
+% --- Negation ---
+\newcommand{\NegSeqL}{\RightLabel{$(\neg \rightarrow)$}}
+\newcommand{\NegSeqR}{\RightLabel{$(\rightarrow \neg)$}}
+
+% --- Universal quantifier (with substitution) ---
+\newcommand{\ForallL}[2]{\RightLabel{$(\forall \rightarrow)(#1 \mid\mid #2)$}}
+\newcommand{\ForallR}[2]{\RightLabel{$(\rightarrow \forall)(#1 \mid\mid #2)$}}
+
+% --- Existential quantifier (with substitution) ---
+\newcommand{\ExistsL}[2]{\RightLabel{$(\exists \rightarrow)(#1 \mid\mid #2)$}}
+\newcommand{\ExistsR}[2]{\RightLabel{$(\rightarrow \exists)(#1 \mid\mid #2)$}}
+
+% --- Structural rules ---
+\newcommand{\FOLAx}{\RightLabel{$(ax)$}}
+\newcommand{\FOLWkL}{\RightLabel{$(wk\,l)$}}
+\newcommand{\FOLWkR}{\RightLabel{$(wk\,r)$}}
+\newcommand{\FOLCut}{\RightLabel{$(cut)$}}

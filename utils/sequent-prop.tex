@@ -1,0 +1,41 @@
+% Propositional sequent calculus utilities (bussproofs)
+% Usage: \input{utils/sequent-prop} in the document preamble
+%
+% Sequent arrow: \vdash
+% Convention: suffix b = right (succedent) rule, a = left (antecedent) rule
+%
+% Each macro expands to \RightLabel{$(rule)$} and is placed immediately
+% before the \UnaryInfC / \BinaryInfC it annotates, e.g.:
+%
+%   \ImpR
+%   \UnaryInfC{$\Gamma \vdash A \supset B$}
+
+\usepackage{amsmath}
+\usepackage{stmaryrd}
+\usepackage{bussproofs}
+
+% --- Implication ---
+\newcommand{\ImpR}{\RightLabel{$(\supset b)$}}   % right (introduce ⊃ on right)
+\newcommand{\ImpL}{\RightLabel{$(\supset a)$}}   % left  (eliminate ⊃ on left)
+
+% --- Negation ---
+\newcommand{\NegR}{\RightLabel{$(\neg b)$}}
+\newcommand{\NegL}{\RightLabel{$(\neg a)$}}
+
+% --- Conjunction ---
+\newcommand{\AndR}{\RightLabel{$(\land b)$}}
+\newcommand{\AndL}{\RightLabel{$(\land a)$}}
+
+% --- Disjunction ---
+\newcommand{\OrR}{\RightLabel{$(\lor b)$}}
+\newcommand{\OrL}{\RightLabel{$(\lor a)$}}
+
+% --- Biconditional ---
+\newcommand{\IffR}{\RightLabel{$(\leftrightarrow b)$}}
+\newcommand{\IffL}{\RightLabel{$(\leftrightarrow a)$}}
+
+% --- Structural rules ---
+\newcommand{\SeqAx}{\RightLabel{$(ax)$}}
+\newcommand{\WkR}{\RightLabel{$(wk\,b)$}}
+\newcommand{\WkL}{\RightLabel{$(wk\,a)$}}
+\newcommand{\Cut}{\RightLabel{$(cut)$}}

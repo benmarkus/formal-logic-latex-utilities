@@ -1,0 +1,75 @@
+% Example: Tableau Calculus (propositional + first-order)
+% Demonstrates: \Tlab, \Flab, \alpharule, \betarule,
+%               \gammarule, \deltarule, \subst, \closednode
+%
+% Compile from the examples/ directory:
+%   pdflatex example-tableau.tex
+
+\documentclass{article}
+\usepackage[a4paper, margin=1in]{geometry}
+\input{../utils/tableau}
+
+\begin{document}
+\title{Tableau Calculus --- Example}
+\maketitle
+
+% ---------------------------------------------------------------
+\section{Propositional Tableau}
+
+Show that $\{A,\; A \supset B\} \models B$.
+
+\medskip
+Form $G = A \land (A \supset B) \land \neg B$.
+By the unsatisfiability theorem the entailment holds iff $T(G)$ is closed.
+
+\begin{center}
+\Tree [.{$\Tlab{A \land (A \supset B) \land \neg B}\quad(1)\alpharule$}
+  [.{$\Tlab{A}\quad(2)$}
+    [.{$\Tlab{\neg B}\quad(3)\alpharule$}
+      [.{$\Flab{B}\quad(4)$}
+        [.{$\Tlab{A \supset B}\quad(5)\betarule$}
+          [.{$\closednode{\Flab{A}}$}
+          ]
+          [.{$\closednode{\Tlab{B}}$}
+          ]
+        ]
+      ]
+    ]
+  ]
+]
+\end{center}
+
+Both branches close: $\Flab{A}$ contradicts (2), $\Tlab{B}$ contradicts (4).
+The tableau is closed, so \textbf{the entailment holds}.
+
+% ---------------------------------------------------------------
+\section{First-Order Tableau ($\gamma$ and $\delta$ rules)}
+
+Show that $\{\forall x\, P(x),\; \exists x\, Q(x) \supset \forall x\, P(x)\} \models \forall x\, P(x)$.
+
+\medskip
+We use a direct proof: show $T(\forall x\, P(x) \land \neg(\forall x\, P(x)))$ is closed.
+
+\begin{center}
+\Tree [.{$\Tlab{\forall x\, P(x) \land \neg(\forall x\, P(x))}\quad(1)\alpharule$}
+  [.{$\Tlab{\forall x\, P(x)}\quad(2)$}
+    [.{$\Tlab{\neg(\forall x\, P(x))}\quad(3)\alpharule$}
+      [.{$\Flab{\forall x\, P(x)}\quad(4)$}
+        [.{$\Flab{P(\bar{a})}\quad(5)\deltarule{x}{\bar{a}}$}
+          [.{$\closednode{\Tlab{P(\bar{a})}}\quad(6)\gammarule{x}{\bar{a}}$}
+          ]
+        ]
+      ]
+    ]
+  ]
+]
+\end{center}
+
+Step (5): $\deltarule{x}{\bar{a}}$ applies to $\Flab{\forall x\, P(x)}$ --- introduces fresh $\bar{a}$.\\
+Step (6): $\gammarule{x}{\bar{a}}$ applies to $\Tlab{\forall x\, P(x)}$ from (2) --- yields $\Tlab{P(\bar{a})}$,
+closing the branch against (5).
+
+\medskip
+Substitution notation (for reference): $\subst{x}{\bar{a}}$ means $x \mid\mid \bar{a}$.
+
+\end{document}
